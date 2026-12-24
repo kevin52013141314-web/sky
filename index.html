@@ -61,13 +61,14 @@
 
     /* 毛玻璃主卡片 */
     .oracle-card {
-      background: var(--surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-gold);
+      background: rgba(14, 14, 20, 0.84);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1.5px solid rgba(245, 196, 81, 0.48);
       box-shadow:
-        0 0 40px rgba(0, 0, 0, 0.75),
-        inset 0 0 24px rgba(245, 196, 81, 0.03);
+        0 0 60px rgba(0, 0, 0, 0.82),
+        0 0 36px rgba(245, 196, 81, 0.14),
+        inset 0 0 34px rgba(245, 196, 81, 0.05);
       transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -89,23 +90,23 @@
     /* 四角符紋飾線 */
     .corner {
       position: absolute;
-      width: 14px;
-      height: 14px;
+      width: 22px;
+      height: 22px;
       pointer-events: none;
     }
 
     /* 按鈕樣式 */
     .btn-gold {
-      background: linear-gradient(135deg, rgba(245, 196, 81, 0.22), rgba(217, 56, 41, 0.14));
-      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, rgba(245, 196, 81, 0.25), rgba(217, 56, 41, 0.16));
+      border: 1.5px solid var(--gold);
       color: var(--gold);
-      box-shadow: 0 0 20px rgba(245, 196, 81, 0.25);
+      box-shadow: 0 0 24px rgba(245, 196, 81, 0.28);
       transition: all 0.25s ease;
     }
     .btn-gold:hover:not(:disabled) {
-      box-shadow: 0 0 30px rgba(245, 196, 81, 0.5), 0 0 12px rgba(217, 56, 41, 0.35);
-      transform: translateY(-1px);
-      filter: brightness(1.12);
+      box-shadow: 0 0 36px rgba(245, 196, 81, 0.55), 0 0 16px rgba(217, 56, 41, 0.4);
+      transform: translateY(-2px);
+      filter: brightness(1.14);
     }
     .btn-gold:disabled {
       opacity: 0.45;
@@ -113,14 +114,15 @@
     }
 
     .btn-cyan {
-      background: rgba(0, 240, 255, 0.08);
-      border: 1px solid var(--border-cyan);
+      background: rgba(0, 240, 255, 0.1);
+      border: 1.5px solid var(--border-cyan);
       color: var(--cyan);
       transition: all 0.25s ease;
     }
     .btn-cyan:hover:not(:disabled) {
-      background: rgba(0, 240, 255, 0.16);
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.3);
+      background: rgba(0, 240, 255, 0.2);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.38);
+      transform: translateY(-1px);
     }
     .btn-cyan:disabled {
       opacity: 0.45;
@@ -129,20 +131,21 @@
 
     /* 選擇標籤 */
     .chip {
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(0, 0, 0, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.42);
       color: var(--text-muted);
       transition: all 0.22s ease;
     }
     .chip:hover {
-      border-color: rgba(245, 196, 81, 0.5);
+      border-color: rgba(245, 196, 81, 0.65);
       color: var(--text-main);
+      box-shadow: 0 0 14px rgba(245, 196, 81, 0.2);
     }
     .chip.selected {
       border-color: var(--gold);
-      background: rgba(245, 196, 81, 0.16);
+      background: rgba(245, 196, 81, 0.2);
       color: var(--gold);
-      box-shadow: 0 0 12px rgba(245, 196, 81, 0.25);
+      box-shadow: 0 0 18px rgba(245, 196, 81, 0.38), inset 0 0 10px rgba(245, 196, 81, 0.12);
     }
 
     /* 3D 塔羅翻牌 */
@@ -194,6 +197,34 @@
       transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    /* 大隕石撞擊螢幕微震動 */
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-8px, 6px); }
+      40% { transform: translate(8px, -5px); }
+      60% { transform: translate(-5px, -4px); }
+      80% { transform: translate(5px, 4px); }
+    }
+    .shake-now {
+      animation: screenShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* 明顯的 Java 運算全息浮層動畫 */
+    #jvm-overlay {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      z-index: 60;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    #jvm-overlay.active {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
     /* Toast */
     #toast {
       position: fixed;
@@ -220,59 +251,74 @@
     已複製完整天機報告
   </div>
 
+  <!-- 明顯的 Java 編譯運算全息浮層動畫 -->
+  <div id="jvm-overlay" class="w-[92vw] max-w-xl rounded-2xl bg-[#0a0f14]/95 border-2 border-[#00f0ff] shadow-[0_0_40px_rgba(0,240,255,0.45)] p-4 backdrop-blur-xl">
+    <div class="flex items-center justify-between border-b border-[#00f0ff]/30 pb-2 mb-2.5">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#00f0ff] animate-ping"></span>
+        <span class="font-mono-tech text-xs font-bold tracking-[0.2em] text-[#00f0ff]">JAVA COMPILER // FATE.CLASS</span>
+      </div>
+      <span id="jvm-ov-badge" class="font-mono-tech text-[11px] font-bold px-2 py-0.5 rounded bg-[#f5c451]/20 text-[#f5c451] border border-[#f5c451]/50">COMPILING</span>
+    </div>
+    <pre id="jvm-ov-log" class="font-mono-tech text-xs sm:text-sm text-emerald-300 leading-relaxed whitespace-pre-wrap"></pre>
+    <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden mt-3">
+      <div id="jvm-ov-bar" class="h-full w-0 bg-gradient-to-r from-[#00f0ff] via-[#f5c451] to-emerald-400 transition-all duration-300"></div>
+    </div>
+  </div>
+
   <!-- 唯一置中主容器（完全無上方 1-2-3-4 欄位） -->
-  <main class="relative z-10 w-full max-w-3xl mx-auto">
-    <div id="main-card" class="oracle-card relative rounded-2xl p-6 sm:p-10">
+  <main class="relative z-10 w-full max-w-4xl lg:max-w-[960px] mx-auto">
+    <div id="main-card" class="oracle-card relative rounded-3xl p-8 md:p-12">
       <!-- 四角符紋飾線 -->
-      <span class="corner top-3 left-3 border-t-2 border-l-2 border-[#f5c451]"></span>
-      <span class="corner top-3 right-3 border-t-2 border-r-2 border-[#f5c451]"></span>
-      <span class="corner bottom-3 left-3 border-b-2 border-l-2 border-[#d93829]"></span>
-      <span class="corner bottom-3 right-3 border-b-2 border-r-2 border-[#d93829]"></span>
+      <span class="corner top-4 left-4 border-t-2 border-l-2 border-[#f5c451]"></span>
+      <span class="corner top-4 right-4 border-t-2 border-r-2 border-[#f5c451]"></span>
+      <span class="corner bottom-4 left-4 border-b-2 border-l-2 border-[#d93829]"></span>
+      <span class="corner bottom-4 right-4 border-b-2 border-r-2 border-[#d93829]"></span>
 
       <!-- =====================================================
            INITIAL VIEW：極簡置中對話框
            ===================================================== -->
       <section id="stage-0" class="stage-panel">
-        <div class="text-center mb-7">
-          <div class="inline-flex items-center gap-2 mb-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#d93829] animate-pulse"></span>
-            <span class="font-mono-tech text-[10px] tracking-[0.28em] text-[#f5c451]/80 uppercase">EAST × WEST CYBER ORACLE</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#00f0ff] animate-pulse"></span>
+        <div class="text-center mb-9">
+          <div class="inline-flex items-center gap-2.5 mb-4">
+            <span class="w-2 h-2 rounded-full bg-[#d93829] animate-pulse"></span>
+            <span class="font-mono-tech text-xs tracking-[0.28em] text-[#f5c451]/85 uppercase">EAST × WEST × JVM CYBER ORACLE</span>
+            <span class="w-2 h-2 rounded-full bg-[#00f0ff] animate-pulse"></span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-black tracking-[0.14em] text-[#f5c451] drop-shadow-[0_0_16px_rgba(245,196,81,0.35)]">
+          <h1 class="text-4xl md:text-5xl font-black tracking-[0.14em] text-[#f5c451] drop-shadow-[0_0_24px_rgba(245,196,81,0.45)]">
             中西合併全方位問天機
           </h1>
-          <p class="text-xs sm:text-sm text-[#f4f1e8]/65 mt-3 tracking-widest leading-relaxed">
-            紫微斗數 × 星座星象 × 塔羅牌陣 × 易經八卦 × 擲筊請示
+          <p class="text-sm md:text-base text-[#f4f1e8]/70 mt-4 tracking-widest leading-relaxed">
+            紫微斗數 × 星座星象 × 塔羅牌陣 × 易經八卦 × 擲筊請示 × Java 命運執行緒
           </p>
         </div>
 
         <!-- 領域選擇 -->
-        <div class="mb-5">
-          <div id="category-group" class="flex flex-wrap justify-center gap-2">
-            <button type="button" class="chip selected px-4 py-1.5 rounded-full text-xs sm:text-sm cursor-pointer" data-cat="事業學業">事業學業</button>
-            <button type="button" class="chip px-4 py-1.5 rounded-full text-xs sm:text-sm cursor-pointer" data-cat="感情人際">感情人際</button>
-            <button type="button" class="chip px-4 py-1.5 rounded-full text-xs sm:text-sm cursor-pointer" data-cat="財運決策">財運決策</button>
-            <button type="button" class="chip px-4 py-1.5 rounded-full text-xs sm:text-sm cursor-pointer" data-cat="人生方向">人生方向</button>
+        <div class="mb-7">
+          <div id="category-group" class="flex flex-wrap justify-center gap-3 md:gap-4">
+            <button type="button" class="chip selected py-3.5 px-6 rounded-full text-base md:text-lg font-semibold cursor-pointer" data-cat="事業學業">事業學業</button>
+            <button type="button" class="chip py-3.5 px-6 rounded-full text-base md:text-lg font-semibold cursor-pointer" data-cat="感情人際">感情人際</button>
+            <button type="button" class="chip py-3.5 px-6 rounded-full text-base md:text-lg font-semibold cursor-pointer" data-cat="財運決策">財運決策</button>
+            <button type="button" class="chip py-3.5 px-6 rounded-full text-base md:text-lg font-semibold cursor-pointer" data-cat="人生方向">人生方向</button>
           </div>
         </div>
 
         <!-- 問題對話框 -->
-        <div class="mb-6">
-          <label for="question-input" class="block text-xs tracking-[0.18em] text-[#f5c451]/80 mb-2">
+        <div class="mb-8">
+          <label for="question-input" class="block text-sm md:text-base tracking-[0.18em] text-[#f5c451]/90 mb-3 font-semibold">
             你想問天機什麼事情？
           </label>
           <textarea
             id="question-input"
-            rows="3"
-            maxlength="140"
+            rows="4"
+            maxlength="180"
             placeholder="請靜心輸入你心中的困惑，例如：我最近適合換跑道嗎？這段關係該怎麼走？"
-            class="w-full rounded-xl bg-black/50 border border-[#f5c451]/35 px-4 py-3.5 text-sm sm:text-base text-[#f4f1e8] placeholder-[#f4f1e8]/35 focus:outline-none focus:border-[#00f0ff] focus:shadow-[0_0_16px_rgba(0,240,255,0.28)] transition resize-none"
+            class="w-full min-h-[140px] rounded-2xl bg-black/50 border-2 border-[#f5c451]/35 px-5 py-4 text-lg md:text-xl text-[#f4f1e8] placeholder-[#f4f1e8]/35 focus:outline-none focus:border-[#00f0ff] focus:shadow-[0_0_22px_rgba(0,240,255,0.32)] transition resize-none leading-relaxed"
           ></textarea>
         </div>
 
         <div class="flex justify-center">
-          <button id="start-btn" type="button" class="btn-gold px-9 py-3.5 rounded-xl text-sm sm:text-base font-bold tracking-[0.22em] cursor-pointer">
+          <button id="start-btn" type="button" class="btn-gold py-4 px-10 rounded-2xl text-lg md:text-xl font-bold tracking-[0.22em] cursor-pointer">
             開啟問天儀式
           </button>
         </div>
@@ -282,39 +328,39 @@
            STAGE 1：紫微斗數
            ===================================================== -->
       <section id="stage-1" class="hidden stage-panel">
-        <div class="text-center mb-6">
-          <p class="font-mono-tech text-[11px] tracking-[0.22em] text-[#d93829] mb-1">第 一 關 ｜ 紫微斗數</p>
-          <h2 class="text-2xl font-black tracking-[0.14em] text-[#f5c451]">命宮星曜感應</h2>
-          <p class="text-xs text-[#f4f1ea]/60 mt-1.5">選擇您的出生時辰，或直接點擊「感應命盤」隨機排盤</p>
+        <div class="text-center mb-8">
+          <p class="font-mono-tech text-xs tracking-[0.24em] text-[#d93829] mb-2">第 一 關 ｜ 紫微斗數</p>
+          <h2 class="text-3xl md:text-4xl font-black tracking-[0.14em] text-[#f5c451]">命宮星曜感應</h2>
+          <p class="text-sm md:text-base text-[#f4f1ea]/65 mt-2">選擇您的出生時辰，或直接點擊「感應命盤」隨機排盤</p>
         </div>
 
         <!-- 12 時辰網格 -->
-        <div id="hour-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2 mb-5"></div>
+        <div id="hour-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 md:gap-4 mb-7"></div>
 
         <!-- 感應按鈕 -->
-        <div class="flex justify-center mb-5">
-          <button id="ziwei-roll-btn" type="button" class="btn-cyan px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold tracking-[0.18em] cursor-pointer">
+        <div class="flex justify-center mb-7">
+          <button id="ziwei-roll-btn" type="button" class="btn-cyan py-4 px-8 rounded-2xl text-lg md:text-xl font-bold tracking-[0.18em] cursor-pointer">
             感應命盤
           </button>
         </div>
 
         <!-- 紫微命盤結果卡 -->
-        <div id="ziwei-result" class="hidden rounded-xl bg-black/45 border border-[#f5c451]/40 p-5 mb-6">
-          <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
+        <div id="ziwei-result" class="hidden rounded-2xl bg-black/50 border border-[#f5c451]/45 p-6 md:p-7 mb-8">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
             <div>
-              <span id="zw-palace" class="font-mono-tech text-[11px] px-2 py-0.5 rounded border border-[#d93829]/60 text-[#d93829] bg-[#d93829]/10">命宮</span>
-              <h3 id="zw-star" class="text-2xl font-black text-[#f5c451] mt-1.5 tracking-widest">紫微星</h3>
+              <span id="zw-palace" class="font-mono-tech text-xs px-3 py-1 rounded border border-[#d93829]/60 text-[#d93829] bg-[#d93829]/10">命宮</span>
+              <h3 id="zw-star" class="text-3xl font-black text-[#f5c451] mt-2 tracking-widest">紫微星</h3>
             </div>
             <div class="text-right">
-              <span id="zw-hour-label" class="font-mono-tech text-xs text-[#00f0ff]">子時</span>
-              <p id="zw-nature" class="text-xs text-[#f4f1e8]/60 mt-1">帝座・尊貴</p>
+              <span id="zw-hour-label" class="font-mono-tech text-sm md:text-base text-[#00f0ff]">子時</span>
+              <p id="zw-nature" class="text-sm text-[#f4f1e8]/65 mt-1">帝座・尊貴</p>
             </div>
           </div>
-          <p id="zw-desc" class="text-xs sm:text-sm leading-relaxed text-[#f4f1e8]/85"></p>
+          <p id="zw-desc" class="text-sm md:text-base leading-relaxed text-[#f4f1e8]/90"></p>
         </div>
 
         <div class="flex justify-center">
-          <button id="to-stage-2" type="button" class="hidden btn-gold px-8 py-3 rounded-xl text-sm font-bold tracking-[0.2em] cursor-pointer">
+          <button id="to-stage-2" type="button" class="hidden btn-gold py-4 px-10 rounded-2xl text-lg md:text-xl font-bold tracking-[0.2em] cursor-pointer">
             進入第二關：星座星象 →
           </button>
         </div>
@@ -324,38 +370,38 @@
            STAGE 2：星座星象
            ===================================================== -->
       <section id="stage-2" class="hidden stage-panel">
-        <div class="text-center mb-6">
-          <p class="font-mono-tech text-[11px] tracking-[0.22em] text-[#00f0ff] mb-1">第 二 關 ｜ 星座星象</p>
-          <h2 class="text-2xl font-black tracking-[0.14em] text-[#f5c451]">星盤相位共振</h2>
-          <p class="text-xs text-[#f4f1ea]/60 mt-1.5">選擇您的太陽星座，或點擊「感應星象」解析當前流年相位</p>
+        <div class="text-center mb-8">
+          <p class="font-mono-tech text-xs tracking-[0.24em] text-[#00f0ff] mb-2">第 二 關 ｜ 星座星象</p>
+          <h2 class="text-3xl md:text-4xl font-black tracking-[0.14em] text-[#f5c451]">星盤相位共振</h2>
+          <p class="text-sm md:text-base text-[#f4f1ea]/65 mt-2">選擇您的太陽星座，或點擊「感應星象」解析當前流年相位</p>
         </div>
 
         <!-- 12 星座網格 -->
-        <div id="zodiac-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 mb-5"></div>
+        <div id="zodiac-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4 mb-7"></div>
 
-        <div class="flex justify-center mb-5">
-          <button id="zodiac-roll-btn" type="button" class="btn-cyan px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold tracking-[0.18em] cursor-pointer">
+        <div class="flex justify-center mb-7">
+          <button id="zodiac-roll-btn" type="button" class="btn-cyan py-4 px-8 rounded-2xl text-lg md:text-xl font-bold tracking-[0.18em] cursor-pointer">
             感應星象
           </button>
         </div>
 
         <!-- 星象結果卡 -->
-        <div id="zodiac-result" class="hidden rounded-xl bg-black/45 border border-[#00f0ff]/40 p-5 mb-6">
-          <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
+        <div id="zodiac-result" class="hidden rounded-2xl bg-black/50 border border-[#00f0ff]/45 p-6 md:p-7 mb-8">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
             <div>
-              <span id="zd-element" class="font-mono-tech text-[11px] px-2 py-0.5 rounded border border-[#00f0ff]/50 text-[#00f0ff] bg-[#00f0ff]/10">火象</span>
-              <h3 id="zd-name" class="text-2xl font-black text-[#f5c451] mt-1.5 tracking-widest">牡羊座</h3>
+              <span id="zd-element" class="font-mono-tech text-xs px-3 py-1 rounded border border-[#00f0ff]/50 text-[#00f0ff] bg-[#00f0ff]/10">火象</span>
+              <h3 id="zd-name" class="text-3xl font-black text-[#f5c451] mt-2 tracking-widest">牡羊座</h3>
             </div>
             <div class="text-right">
-              <span id="zd-aspect" class="text-xs font-bold text-[#00f0ff]">木星三分相</span>
-              <p class="font-mono-tech text-[10px] text-[#f4f1e8]/55 mt-1">TRANSIT ENERGY</p>
+              <span id="zd-aspect" class="text-sm md:text-base font-bold text-[#00f0ff]">木星三分相</span>
+              <p class="font-mono-tech text-xs text-[#f4f1e8]/55 mt-1">TRANSIT ENERGY</p>
             </div>
           </div>
-          <p id="zd-desc" class="text-xs sm:text-sm leading-relaxed text-[#f4f1e8]/85"></p>
+          <p id="zd-desc" class="text-sm md:text-base leading-relaxed text-[#f4f1e8]/90"></p>
         </div>
 
         <div class="flex justify-center">
-          <button id="to-stage-3" type="button" class="hidden btn-gold px-8 py-3 rounded-xl text-sm font-bold tracking-[0.2em] cursor-pointer">
+          <button id="to-stage-3" type="button" class="hidden btn-gold py-4 px-10 rounded-2xl text-lg md:text-xl font-bold tracking-[0.2em] cursor-pointer">
             進入第三關：塔羅牌陣 →
           </button>
         </div>
@@ -365,59 +411,59 @@
            STAGE 3：塔羅牌陣
            ===================================================== -->
       <section id="stage-3" class="hidden stage-panel">
-        <div class="text-center mb-6">
-          <p class="font-mono-tech text-[11px] tracking-[0.22em] text-[#f5c451] mb-1">第 三 關 ｜ 塔羅牌陣</p>
-          <h2 class="text-2xl font-black tracking-[0.14em] text-[#f5c451]">三牌陣直覺翻牌</h2>
-          <p class="text-xs text-[#f4f1ea]/60 mt-1.5">逐一點擊下方三張賽博塔羅牌（現況／阻礙／建議）</p>
+        <div class="text-center mb-8">
+          <p class="font-mono-tech text-xs tracking-[0.24em] text-[#f5c451] mb-2">第 三 關 ｜ 塔羅牌陣</p>
+          <h2 class="text-3xl md:text-4xl font-black tracking-[0.14em] text-[#f5c451]">三牌陣直覺翻牌</h2>
+          <p class="text-sm md:text-base text-[#f4f1ea]/65 mt-2">逐一點擊下方三張賽博塔羅牌（現況／阻礙／建議）</p>
         </div>
 
         <!-- 三個卡槽 -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
           <div class="flex flex-col items-center">
-            <span class="font-mono-tech text-[10px] tracking-[0.2em] text-[#00f0ff] mb-2">現況</span>
-            <div class="tarot-slot w-44 h-64 sm:w-full sm:h-64 cursor-pointer" data-slot="0">
+            <span class="font-mono-tech text-xs tracking-[0.22em] text-[#00f0ff] mb-3 font-semibold">現況</span>
+            <div class="tarot-slot w-56 h-80 sm:w-full sm:h-80 cursor-pointer" data-slot="0">
               <div class="tarot-inner" id="t-inner-0">
-                <div class="tarot-face border border-[#f5c451]/60 bg-gradient-to-b from-[#14141c] to-[#09090d] flex flex-col items-center justify-center shadow-[0_0_16px_rgba(245,196,81,0.18)] hover:border-[#00f0ff]">
-                  <span class="text-3xl text-[#f5c451] mb-2">✦</span>
-                  <span class="text-[11px] text-[#f4f1e8]/60 tracking-widest">點擊翻牌</span>
+                <div class="tarot-face border-2 border-[#f5c451]/65 bg-gradient-to-b from-[#14141c] to-[#09090d] flex flex-col items-center justify-center shadow-[0_0_22px_rgba(245,196,81,0.22)] hover:border-[#00f0ff]">
+                  <span class="text-5xl text-[#f5c451] mb-3">✦</span>
+                  <span class="text-sm text-[#f4f1e8]/70 tracking-widest">點擊翻牌</span>
                 </div>
-                <div class="tarot-face tarot-front border border-[#f5c451] bg-gradient-to-b from-[#151824] to-[#09090e] p-3 flex flex-col items-center justify-between text-center" id="t-front-0"></div>
+                <div class="tarot-face tarot-front border-2 border-[#f5c451] bg-gradient-to-b from-[#151824] to-[#09090e] p-4 flex flex-col items-center justify-between text-center" id="t-front-0"></div>
               </div>
             </div>
           </div>
 
           <div class="flex flex-col items-center">
-            <span class="font-mono-tech text-[10px] tracking-[0.2em] text-[#d93829] mb-2">阻礙</span>
-            <div class="tarot-slot w-44 h-64 sm:w-full sm:h-64 cursor-pointer" data-slot="1">
+            <span class="font-mono-tech text-xs tracking-[0.22em] text-[#d93829] mb-3 font-semibold">阻礙</span>
+            <div class="tarot-slot w-56 h-80 sm:w-full sm:h-80 cursor-pointer" data-slot="1">
               <div class="tarot-inner" id="t-inner-1">
-                <div class="tarot-face border border-[#f5c451]/60 bg-gradient-to-b from-[#14141c] to-[#09090d] flex flex-col items-center justify-center shadow-[0_0_16px_rgba(245,196,81,0.18)] hover:border-[#00f0ff]">
-                  <span class="text-3xl text-[#f5c451] mb-2">✦</span>
-                  <span class="text-[11px] text-[#f4f1e8]/60 tracking-widest">點擊翻牌</span>
+                <div class="tarot-face border-2 border-[#f5c451]/65 bg-gradient-to-b from-[#14141c] to-[#09090d] flex flex-col items-center justify-center shadow-[0_0_22px_rgba(245,196,81,0.22)] hover:border-[#00f0ff]">
+                  <span class="text-5xl text-[#f5c451] mb-3">✦</span>
+                  <span class="text-sm text-[#f4f1e8]/70 tracking-widest">點擊翻牌</span>
                 </div>
-                <div class="tarot-face tarot-front border border-[#f5c451] bg-gradient-to-b from-[#151824] to-[#09090e] p-3 flex flex-col items-center justify-between text-center" id="t-front-1"></div>
+                <div class="tarot-face tarot-front border-2 border-[#f5c451] bg-gradient-to-b from-[#151824] to-[#09090e] p-4 flex flex-col items-center justify-between text-center" id="t-front-1"></div>
               </div>
             </div>
           </div>
 
           <div class="flex flex-col items-center">
-            <span class="font-mono-tech text-[10px] tracking-[0.2em] text-[#f5c451] mb-2">建議</span>
-            <div class="tarot-slot w-44 h-64 sm:w-full sm:h-64 cursor-pointer" data-slot="2">
+            <span class="font-mono-tech text-xs tracking-[0.22em] text-[#f5c451] mb-3 font-semibold">建議</span>
+            <div class="tarot-slot w-56 h-80 sm:w-full sm:h-80 cursor-pointer" data-slot="2">
               <div class="tarot-inner" id="t-inner-2">
-                <div class="tarot-face border border-[#f5c451]/60 bg-gradient-to-b from-[#14141c] to-[#09090d] flex flex-col items-center justify-center shadow-[0_0_16px_rgba(245,196,81,0.18)] hover:border-[#00f0ff]">
-                  <span class="text-3xl text-[#f5c451] mb-2">✦</span>
-                  <span class="text-[11px] text-[#f4f1e8]/60 tracking-widest">點擊翻牌</span>
+                <div class="tarot-face border-2 border-[#f5c451]/65 bg-gradient-to-b from-[#14141c] to-[#09090d] flex flex-col items-center justify-center shadow-[0_0_22px_rgba(245,196,81,0.22)] hover:border-[#00f0ff]">
+                  <span class="text-5xl text-[#f5c451] mb-3">✦</span>
+                  <span class="text-sm text-[#f4f1e8]/70 tracking-widest">點擊翻牌</span>
                 </div>
-                <div class="tarot-face tarot-front border border-[#f5c451] bg-gradient-to-b from-[#151824] to-[#09090e] p-3 flex flex-col items-center justify-between text-center" id="t-front-2"></div>
+                <div class="tarot-face tarot-front border-2 border-[#f5c451] bg-gradient-to-b from-[#151824] to-[#09090e] p-4 flex flex-col items-center justify-between text-center" id="t-front-2"></div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button id="flip-all-btn" type="button" class="btn-cyan px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold tracking-[0.18em] cursor-pointer">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button id="flip-all-btn" type="button" class="btn-cyan py-4 px-8 rounded-2xl text-lg md:text-xl font-bold tracking-[0.18em] cursor-pointer">
             一鍵翻牌
           </button>
-          <button id="to-stage-4" type="button" class="hidden btn-gold px-8 py-3 rounded-xl text-sm font-bold tracking-[0.2em] cursor-pointer">
+          <button id="to-stage-4" type="button" class="hidden btn-gold py-4 px-10 rounded-2xl text-lg md:text-xl font-bold tracking-[0.2em] cursor-pointer">
             進入第四關：易經八卦 →
           </button>
         </div>
@@ -427,29 +473,29 @@
            STAGE 4：易經八卦
            ===================================================== -->
       <section id="stage-4" class="hidden stage-panel">
-        <div class="text-center mb-6">
-          <p class="font-mono-tech text-[11px] tracking-[0.22em] text-[#f5c451] mb-1">第 四 關 ｜ 易經八卦</p>
-          <h2 class="text-2xl font-black tracking-[0.14em] text-[#f5c451]">六爻銅錢起卦</h2>
-          <p class="text-xs text-[#f4f1ea]/60 mt-1.5">點擊「拋擲銅錢起卦」，由下而上感應生成六爻本卦</p>
+        <div class="text-center mb-8">
+          <p class="font-mono-tech text-xs tracking-[0.24em] text-[#f5c451] mb-2">第 四 關 ｜ 易經八卦</p>
+          <h2 class="text-3xl md:text-4xl font-black tracking-[0.14em] text-[#f5c451]">六爻銅錢起卦</h2>
+          <p class="text-sm md:text-base text-[#f4f1ea]/65 mt-2">點擊「拋擲銅錢起卦」，由下而上感應生成六爻本卦</p>
         </div>
 
         <!-- 卦象 SVG 視覺化容器 -->
-        <div class="flex flex-col items-center justify-center rounded-xl bg-black/45 border border-white/10 p-6 mb-6 min-h-[210px]">
-          <div id="hexagram-lines" class="w-48 flex flex-col-reverse gap-2.5 mb-4">
-            <p class="text-xs text-center text-[#f4f1e8]/45 tracking-widest">尚未起卦，請點擊下方按鈕</p>
+        <div class="flex flex-col items-center justify-center rounded-2xl bg-black/50 border border-white/15 p-8 mb-8 min-h-[260px]">
+          <div id="hexagram-lines" class="w-64 md:w-72 flex flex-col-reverse gap-3.5 mb-6">
+            <p class="text-sm text-center text-[#f4f1e8]/45 tracking-widest">尚未起卦，請點擊下方按鈕</p>
           </div>
           <div id="iching-result" class="hidden text-center">
-            <h3 id="ic-name" class="text-2xl font-black text-[#f5c451] tracking-[0.18em]">乾為天</h3>
-            <p id="ic-verdict" class="text-xs sm:text-sm text-[#00f0ff] mt-1 font-semibold"></p>
-            <p id="ic-desc" class="text-xs sm:text-sm text-[#f4f1e8]/80 mt-2 max-w-md mx-auto leading-relaxed"></p>
+            <h3 id="ic-name" class="text-3xl font-black text-[#f5c451] tracking-[0.18em]">乾為天</h3>
+            <p id="ic-verdict" class="text-sm md:text-base text-[#00f0ff] mt-2 font-semibold"></p>
+            <p id="ic-desc" class="text-sm md:text-base text-[#f4f1e8]/85 mt-3 max-w-lg mx-auto leading-relaxed"></p>
           </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button id="cast-iching-btn" type="button" class="btn-cyan px-7 py-3 rounded-xl text-sm font-bold tracking-[0.18em] cursor-pointer">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button id="cast-iching-btn" type="button" class="btn-cyan py-4 px-8 rounded-2xl text-lg md:text-xl font-bold tracking-[0.18em] cursor-pointer">
             拋擲銅錢起卦
           </button>
-          <button id="to-stage-5" type="button" class="hidden btn-gold px-8 py-3 rounded-xl text-sm font-bold tracking-[0.2em] cursor-pointer">
+          <button id="to-stage-5" type="button" class="hidden btn-gold py-4 px-10 rounded-2xl text-lg md:text-xl font-bold tracking-[0.2em] cursor-pointer">
             進入第五關：擲筊請示 →
           </button>
         </div>
@@ -459,209 +505,296 @@
            STAGE 5：擲筊請示
            ===================================================== -->
       <section id="stage-5" class="hidden stage-panel">
-        <div class="text-center mb-6">
-          <p class="font-mono-tech text-[11px] tracking-[0.22em] text-[#d93829] mb-1">第 五 關 ｜ 擲筊請示</p>
-          <h2 class="text-2xl font-black tracking-[0.14em] text-[#f5c451]">天地最終允諾</h2>
-          <p class="text-xs text-[#f4f1ea]/60 mt-1.5">擲出朱紅賽博筊杯（最多 3 次），確認以上四重指引</p>
+        <div class="text-center mb-8">
+          <p class="font-mono-tech text-xs tracking-[0.24em] text-[#d93829] mb-2">第 五 關 ｜ 擲筊請示</p>
+          <h2 class="text-3xl md:text-4xl font-black tracking-[0.14em] text-[#f5c451]">天地最終允諾</h2>
+          <p class="text-sm md:text-base text-[#f4f1ea]/65 mt-2">擲出朱紅賽博筊杯（最多 3 次），確認以上四重指引</p>
         </div>
 
-        <div class="flex flex-col items-center justify-center py-7 px-4 rounded-xl bg-black/45 border border-white/10 mb-5">
-          <div class="flex items-center justify-center gap-6 sm:gap-12 h-28">
+        <div class="flex flex-col items-center justify-center py-9 px-6 rounded-2xl bg-black/50 border border-white/15 mb-6">
+          <div class="flex items-center justify-center gap-8 sm:gap-16 h-36">
             <!-- 左筊杯 -->
             <div id="jb-left">
-              <svg width="104" height="68" viewBox="0 0 120 80" class="drop-shadow-[0_0_14px_rgba(217,56,41,0.5)]">
-                <path id="jb-left-path" d="M 10,56 C 18,12 102,12 110,56 C 85,72 35,72 10,56 Z" fill="#d93829" stroke="#f5c451" stroke-width="1.6" />
+              <svg width="144" height="96" viewBox="0 0 120 80" class="drop-shadow-[0_0_18px_rgba(217,56,41,0.6)]">
+                <path id="jb-left-path" d="M 10,56 C 18,12 102,12 110,56 C 85,72 35,72 10,56 Z" fill="#d93829" stroke="#f5c451" stroke-width="1.8" />
                 <text id="jb-left-text" x="60" y="54" text-anchor="middle" fill="#f4f1e8" font-size="11" font-weight="700">陰（凸）</text>
               </svg>
             </div>
             <!-- 右筊杯 -->
             <div id="jb-right">
-              <svg width="104" height="68" viewBox="0 0 120 80" class="drop-shadow-[0_0_14px_rgba(217,56,41,0.5)]">
-                <path id="jb-right-path" d="M 10,56 C 18,12 102,12 110,56 C 85,72 35,72 10,56 Z" fill="#e8c59e" stroke="#f5c451" stroke-width="1.6" />
+              <svg width="144" height="96" viewBox="0 0 120 80" class="drop-shadow-[0_0_18px_rgba(217,56,41,0.6)]">
+                <path id="jb-right-path" d="M 10,56 C 18,12 102,12 110,56 C 85,72 35,72 10,56 Z" fill="#e8c59e" stroke="#f5c451" stroke-width="1.8" />
                 <text id="jb-right-text" x="60" y="54" text-anchor="middle" fill="#5c0d14" font-size="11" font-weight="700">陽（平）</text>
               </svg>
             </div>
           </div>
-          <div id="jb-feedback" class="mt-3 text-center min-h-[48px]">
-            <p class="text-xs sm:text-sm text-[#f4f1e8]/55 tracking-widest">點擊下方按鈕擲筊</p>
+          <div id="jb-feedback" class="mt-5 text-center min-h-[58px]">
+            <p class="text-sm md:text-base text-[#f4f1e8]/60 tracking-widest">點擊下方按鈕擲筊</p>
           </div>
         </div>
 
-        <div id="jb-history" class="grid grid-cols-3 gap-2 mb-6 text-center text-xs">
-          <div class="rounded-lg border border-dashed border-white/15 bg-black/25 p-2.5 text-[#f4f1e8]/35">第 1 筊</div>
-          <div class="rounded-lg border border-dashed border-white/15 bg-black/25 p-2.5 text-[#f4f1e8]/35">第 2 筊</div>
-          <div class="rounded-lg border border-dashed border-white/15 bg-black/25 p-2.5 text-[#f4f1e8]/35">第 3 筊</div>
+        <div id="jb-history" class="grid grid-cols-3 gap-3 mb-8 text-center text-sm md:text-base">
+          <div class="rounded-xl border border-dashed border-white/20 bg-black/30 p-3.5 text-[#f4f1e8]/40">第 1 筊</div>
+          <div class="rounded-xl border border-dashed border-white/20 bg-black/30 p-3.5 text-[#f4f1e8]/40">第 2 筊</div>
+          <div class="rounded-xl border border-dashed border-white/20 bg-black/30 p-3.5 text-[#f4f1e8]/40">第 3 筊</div>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button id="toss-jb-btn" type="button" class="btn-cyan px-7 py-3 rounded-xl text-sm font-bold tracking-[0.18em] cursor-pointer">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button id="toss-jb-btn" type="button" class="btn-cyan py-4 px-8 rounded-2xl text-lg md:text-xl font-bold tracking-[0.18em] cursor-pointer">
             擲出筊杯
           </button>
-          <button id="to-final" type="button" class="hidden btn-gold px-8 py-3 rounded-xl text-sm font-bold tracking-[0.2em] cursor-pointer">
-            產生全方位天機總報告 →
+          <button id="to-final" type="button" class="hidden btn-gold py-4 px-10 rounded-2xl text-lg md:text-xl font-bold tracking-[0.2em] cursor-pointer">
+            產生天機成績單 →
           </button>
         </div>
       </section>
 
       <!-- =====================================================
-           FINAL STAGE：全方位天機總報告
+           FINAL STAGE：日式標籤 × 成績單風格 天機總報告
            ===================================================== -->
       <section id="stage-final" class="hidden stage-panel">
-        <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-5 mb-6">
-          <div>
-            <p id="rep-serial" class="font-mono-tech text-[10px] tracking-[0.2em] text-[#00f0ff] mb-1">
-              ALL-IN-ONE REPORT // #CYB-0000
-            </p>
-            <h2 class="text-2xl sm:text-3xl font-black tracking-[0.12em] text-[#f5c451]">
-              全方位天機總報告
-            </h2>
-            <p id="rep-question" class="text-xs sm:text-sm text-[#f4f1e8]/75 mt-2"></p>
+        <!-- 成績單頂部表頭 -->
+        <div class="rounded-2xl bg-[#f7f3ea] text-[#1a1816] border-2 border-[#1a1816] p-5 sm:p-8 shadow-[0_0_40px_rgba(245,196,81,0.22)] relative overflow-hidden">
+          <!-- 日式和風右上角裝飾標籤 -->
+          <div class="absolute top-0 right-0 bg-[#d93829] text-[#f7f3ea] px-4 py-1.5 text-xs font-bold tracking-[0.22em] rounded-bl-xl shadow-md">
+            天機御守・綜合評定
           </div>
 
-          <!-- 朱砂方印 -->
-          <div class="shrink-0">
-            <svg width="78" height="78" viewBox="0 0 84 84" class="drop-shadow-[0_0_12px_rgba(217,56,41,0.5)]">
-              <rect x="4" y="4" width="76" height="76" rx="6" fill="rgba(217,56,41,0.1)" stroke="#d93829" stroke-width="3.5" />
-              <rect x="10" y="10" width="64" height="64" rx="3" fill="none" stroke="#d93829" stroke-width="1.2" stroke-dasharray="5 2" />
-              <text id="rep-seal-1" x="42" y="37" text-anchor="middle" fill="#d93829" font-size="16" font-weight="900" letter-spacing="2">上上</text>
-              <text id="rep-seal-2" x="42" y="59" text-anchor="middle" fill="#d93829" font-size="16" font-weight="900" letter-spacing="2">大吉</text>
-            </svg>
+          <!-- 標題與總評分 -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-[#1a1816] pb-5 mb-6 mt-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 text-[11px] font-bold border border-[#d93829] text-[#d93829] bg-[#d93829]/10 rounded">中西合併</span>
+                <span class="px-2.5 py-0.5 text-[11px] font-bold border border-[#1a1816] text-[#1a1816] bg-[#1a1816]/5 rounded">命運成績單</span>
+                <span id="rep-serial" class="font-mono-tech text-[11px] text-[#555]">NO. CYB-0000</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-black tracking-[0.12em] text-[#1a1816]">
+                全方位問天成績表
+              </h2>
+              <p id="rep-question" class="text-sm text-[#444] mt-1.5 font-medium"></p>
+            </div>
+
+            <!-- 右側：日式朱砂評定方印 + 總平均分數 -->
+            <div class="flex items-center gap-4 shrink-0">
+              <div class="text-right">
+                <p class="text-[11px] font-bold tracking-widest text-[#666]">綜合得分</p>
+                <p id="rep-score-val" class="font-mono-tech text-3xl sm:text-4xl font-black text-[#d93829] leading-none mt-1">0</p>
+              </div>
+              <div class="w-16 h-16 sm:w-20 sm:h-20 border-[3px] border-[#d93829] rounded-md flex flex-col items-center justify-center bg-[#d93829]/10 rotate-[-6deg] shadow-sm">
+                <span id="rep-seal-1" class="text-base sm:text-lg font-black text-[#d93829] leading-tight tracking-widest">上上</span>
+                <span id="rep-seal-2" class="text-base sm:text-lg font-black text-[#d93829] leading-tight tracking-widest">大吉</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 日式標籤雲（關鍵狀態） -->
+          <div id="rep-tags" class="flex flex-wrap gap-2 mb-6"></div>
+
+          <!-- 成績單主表格 -->
+          <div class="overflow-x-auto rounded-xl border border-[#1a1816]/25 bg-white/80 mb-6">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#1a1816] text-[#f7f3ea] text-xs sm:text-sm tracking-wider">
+                  <th class="py-3 px-4 font-bold">占卜科目</th>
+                  <th class="py-3 px-3 font-bold text-center">等第</th>
+                  <th class="py-3 px-3 font-bold text-center">分數</th>
+                  <th class="py-3 px-4 font-bold">結果與師評</th>
+                </tr>
+              </thead>
+              <tbody id="rep-table-body" class="divide-y divide-[#1a1816]/15 text-xs sm:text-sm text-[#1a1816]"></tbody>
+            </table>
+          </div>
+
+          <!-- 宜 / 忌 日式小卡 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl border border-emerald-700/30 bg-emerald-50 flex items-start gap-2.5">
+              <span class="shrink-0 px-2 py-0.5 rounded bg-emerald-700 text-white font-bold text-xs">宜</span>
+              <span id="rep-good" class="text-[#1f2937] leading-relaxed"></span>
+            </div>
+            <div class="p-3.5 rounded-xl border border-rose-700/30 bg-rose-50 flex items-start gap-2.5">
+              <span class="shrink-0 px-2 py-0.5 rounded bg-rose-700 text-white font-bold text-xs">忌</span>
+              <span id="rep-bad" class="text-[#1f2937] leading-relaxed"></span>
+            </div>
+          </div>
+
+          <!-- 總評語欄 -->
+          <div class="rounded-xl border-l-4 border-[#d93829] bg-[#1a1816]/5 p-4">
+            <p class="text-xs font-bold tracking-[0.2em] text-[#d93829] mb-1.5">綜合導師評語 ｜ FINAL VERDICT</p>
+            <p id="rep-summary" class="text-sm sm:text-base leading-relaxed text-[#1a1816] font-medium"></p>
           </div>
         </div>
 
-        <!-- 綜合契合度指數 -->
-        <div class="mb-6 p-4 rounded-xl bg-black/40 border border-white/10">
-          <div class="flex justify-between items-center text-xs sm:text-sm mb-2">
-            <span class="text-[#f4f1e8]/80 tracking-wider">中西五術綜合契合度</span>
-            <span id="rep-score-val" class="font-mono-tech font-bold text-[#f5c451]">0%</span>
-          </div>
-          <div class="h-2.5 rounded-full bg-white/10 overflow-hidden">
-            <div id="rep-score-bar" class="stat-fill h-full rounded-full bg-gradient-to-r from-[#d93829] via-[#f5c451] to-[#00f0ff]"></div>
-          </div>
-        </div>
-
-        <!-- 東方 vs 西方 雙欄彙整 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-          <div class="rounded-xl bg-black/40 border border-[#d93829]/35 p-4">
-            <p class="font-mono-tech text-[10px] tracking-[0.2em] text-[#d93829] mb-2">EASTERN // 東方玄學</p>
-            <div id="rep-east" class="space-y-2.5 text-xs sm:text-sm leading-relaxed text-[#f4f1e8]/85"></div>
-          </div>
-          <div class="rounded-xl bg-black/40 border border-[#00f0ff]/35 p-4">
-            <p class="font-mono-tech text-[10px] tracking-[0.2em] text-[#00f0ff] mb-2">WESTERN // 西方星秘</p>
-            <div id="rep-west" class="space-y-2.5 text-xs sm:text-sm leading-relaxed text-[#f4f1e8]/85"></div>
-          </div>
-        </div>
-
-        <!-- 今日宜 / 忌 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-xs sm:text-sm">
-          <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/35 flex items-start gap-2">
-            <span class="shrink-0 font-bold text-emerald-300">今日宜</span>
-            <span id="rep-good" class="text-[#f4f1e8]/90"></span>
-          </div>
-          <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-400/35 flex items-start gap-2">
-            <span class="shrink-0 font-bold text-rose-300">今日忌</span>
-            <span id="rep-bad" class="text-[#f4f1e8]/90"></span>
-          </div>
-        </div>
-
-        <!-- 總結斷語 -->
-        <div class="rounded-xl border border-[#f5c451]/40 bg-[#f5c451]/5 p-5 mb-7">
-          <p class="font-mono-tech text-[10px] tracking-[0.2em] text-[#f5c451] mb-2">FINAL VERDICT // 天機總結</p>
-          <p id="rep-summary" class="text-sm sm:text-base leading-relaxed text-[#f4f1e8]"></p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button id="copy-btn" type="button" class="btn-cyan w-full sm:w-auto px-7 py-3 rounded-xl text-sm font-bold tracking-[0.18em] cursor-pointer">
-            一鍵複製完整報告
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-7">
+          <button id="copy-btn" type="button" class="btn-cyan w-full sm:w-auto py-4 px-8 rounded-2xl text-lg md:text-xl font-bold tracking-[0.18em] cursor-pointer">
+            一鍵複製完整成績單
           </button>
-          <button id="restart-btn" type="button" class="btn-gold w-full sm:w-auto px-7 py-3 rounded-xl text-sm font-bold tracking-[0.18em] cursor-pointer">
+          <button id="restart-btn" type="button" class="btn-gold w-full sm:w-auto py-4 px-8 rounded-2xl text-lg md:text-xl font-bold tracking-[0.18em] cursor-pointer">
             重新問天
           </button>
         </div>
       </section>
+
+      <!-- 已依需求隱藏 JAVA JVM LIVE DAEMON 底部欄位，改由上方明顯的 Java 全息浮層動畫呈現 -->
     </div>
   </main>
 
   <script>
     // =========================================================
-    // 資料庫：紫微、星座、塔羅、易經
+    // 五大占卜系統資料庫
     // =========================================================
     const HOURS = ['子時','丑時','寅時','卯時','辰時','巳時','午時','未時','申時','酉時','戌時','亥時'];
+
     const ZIWEI_STARS = [
-      { name: '紫微星', nature: '帝座・尊貴', palace: '命宮', desc: '具備全局視野與領導氣場，適合主動掌舵並設定高遠目標。' },
-      { name: '天機星', nature: '智慧・變動', palace: '官祿宮', desc: '思維敏捷、善於謀略，眼前問題適合以巧思與彈性策略化解。' },
-      { name: '太陽星', nature: '光明・奉獻', palace: '命宮', desc: '能量外放且充滿熱忱，坦誠溝通與公開表達將為你帶來貴人。' },
-      { name: '武曲星', nature: '財星・剛毅', palace: '財帛宮', desc: '執行力與財務直覺強勁，務實推進、按部就班即能見真章。' },
-      { name: '天同星', nature: '福星・人和', palace: '夫妻宮', desc: '以柔克剛、注重和諧，保持心情愉悅反而能吸引最佳契機。' },
-      { name: '廉貞星', nature: '才藝・烈性', palace: '官祿宮', desc: '魅力與競爭心並存，守住原則與情緒界線就能轉危為機。' },
-      { name: '天府星', nature: '庫星・穩重', palace: '財帛宮', desc: '守成與整合能力極佳，此時適合盤點資源、穩中求勝。' },
-      { name: '太陰星', nature: '內斂・富足', palace: '命宮', desc: '直覺細膩且觀察入微，沉潛醞釀比急於表態更有利。' },
-      { name: '貪狼星', nature: '桃花・慾望', palace: '夫妻宮', desc: '人脈與創造力旺盛，善用社交魅力並聚焦單一核心目標。' },
-      { name: '巨門星', nature: '思辨・直言', palace: '官祿宮', desc: '洞察問題本質的能力出眾，表達時多一分圓融更能事半功倍。' },
-      { name: '天相星', nature: '印星・公正', palace: '命宮', desc: '重承諾與平衡，扮演協調者或借力優質團隊將獲得雙贏。' },
-      { name: '天梁星', nature: '蔭星・庇護', palace: '命宮', desc: '逢凶化吉之象，遇到瓶頸時不妨請教長輩或經驗豐富的導師。' },
-      { name: '七殺星', nature: '將星・開創', palace: '官祿宮', desc: '果敢決絕、不懼變革，適合斷捨離舊包袱並開啟全新局面。' },
-      { name: '破軍星', nature: '耗星・破局', palace: '命宮', desc: '先破後立的能量正強，唯有勇敢打破舊框架才能迎來蛻變。' }
+      { palace: '命宮', name: '紫微星', nature: '帝座・尊貴', desc: '主星入廟，具備統御與定奪之氣，適合主動掌握主導權，規劃長遠布局。' },
+      { palace: '官祿宮', name: '天機星', nature: '智慧・變動', desc: '思緒敏銳、變化迅速，宜以策略與彈性應對，切忌死守單一方案。' },
+      { palace: '財帛宮', name: '武曲星', nature: '財星・果決', desc: '行動力與執行效率極強，利於財務決策與實務推進，務實行事必有斬獲。' },
+      { palace: '遷移宮', name: '太陽星', nature: '光明・博愛', desc: '貴人運與外界助力顯著，適合向外拓展、公開表達或尋求跨界合作。' },
+      { palace: '福德宮', name: '太陰星', nature: '柔美・內斂', desc: '直覺細膩且富有耐心，宜靜心沉澱、整理內部資源，靜待良機浮現。' },
+      { palace: '夫妻宮', name: '貪狼星', nature: '慾望・魅力', desc: '人際與機會活絡，多方嘗試雖好，但需聚焦核心目標以免分散能量。' },
+      { palace: '命宮', name: '七殺星', nature: '開創・魄力', desc: '破舊立新之象，適合果斷斷捨離並勇敢迎戰全新挑戰，先難後易。' },
+      { palace: '事業宮', name: '天梁星', nature: '蔭星・穩重', desc: '逢凶化吉、長輩與制度相助，按部就班累積口碑，自能穩健過關。' }
     ];
 
     const ZODIACS = [
-      { name: '牡羊座', el: '火象' }, { name: '金牛座', el: '土象' }, { name: '雙子座', el: '風象' }, { name: '巨蟹座', el: '水象' },
-      { name: '獅子座', el: '火象' }, { name: '處女座', el: '土象' }, { name: '天秤座', el: '風象' }, { name: '天蠍座', el: '水象' },
-      { name: '射手座', el: '火象' }, { name: '摩羯座', el: '土象' }, { name: '水瓶座', el: '風象' }, { name: '雙魚座', el: '水象' }
+      { name: '牡羊座', el: '火象' }, { name: '金牛座', el: '土象' },
+      { name: '雙子座', el: '風象' }, { name: '巨蟹座', el: '水象' },
+      { name: '獅子座', el: '火象' }, { name: '處女座', el: '土象' },
+      { name: '天秤座', el: '風象' }, { name: '天蠍座', el: '水象' },
+      { name: '射手座', el: '火象' }, { name: '摩羯座', el: '土象' },
+      { name: '水瓶座', el: '風象' }, { name: '雙魚座', el: '水象' }
     ];
+
     const TRANSITS = [
-      { aspect: '木星三分相', desc: '幸運與擴張的能量正在流向你，適合大膽提出新構想或爭取機會。' },
-      { aspect: '水星順行', desc: '溝通與邏輯頻率清晰，原本卡關的誤會、合約或計畫將順利推進。' },
-      { aspect: '金星合相', desc: '人際魅力與資源吸引力上升，合作與情感層面皆有正向回饋。' },
-      { aspect: '土星六分相', desc: '穩健務實的力量護持，只要願意踏實打好基礎，成果將長久穩固。' },
-      { aspect: '火星四分相', desc: '行動力爆棚但須留意急躁，將衝勁轉化為專注執行會事半功倍。' },
-      { aspect: '月亮滿月相位', desc: '潛意識與情緒感受被放大，這是看見真相、做出內心決斷的時刻。' }
+      { aspect: '木星三分相', desc: '擴張與幸運能量順暢流動，非常適合推進新計畫、建立合作或爭取資源。' },
+      { aspect: '水星順行合相', desc: '溝通、學習與思維極為清晰，誤會容易化解，利於談判與簽約決策。' },
+      { aspect: '金星六分相', desc: '人緣與審美感受度提升，合作氛圍和諧，有助於化解僵局並吸引助力。' },
+      { aspect: '土星四分相', desc: '現實面帶來些許考驗，提醒你放慢腳步、紮實打好基礎，切忌走捷徑。' },
+      { aspect: '火星對分相', desc: '內在行動慾望高漲但易急躁，建議將能量轉化為具體執行，避免情緒衝突。' },
+      { aspect: '月亮滿月相位', desc: '情緒與直覺來到高峰，事情的真相與階段性成果即將明朗，適合做總結。' }
     ];
 
     const TAROT_CARDS = [
-      { name: '愚者', num: '0', kw: '啟程・直覺', up: '勇敢踏出第一步，未知中藏著驚喜。', rev: '資訊尚不完整，先做好防範再前進。', svg: `<circle cx="50" cy="42" r="16" fill="none" stroke="#00f0ff" stroke-width="2"/><polygon points="50,18 60,36 40,36" fill="#f5c451"/>` },
-      { name: '魔術師', num: 'I', kw: '創造・執行', up: '你已具備關鍵資源，現在正是化構想為現實之時。', rev: '小心精力分散，先收斂單一目標。', svg: `<path d="M28,32 C44,16 56,48 72,32 C56,48 44,16 28,32" fill="none" stroke="#00f0ff" stroke-width="2"/><polygon points="50,42 70,74 30,74" fill="none" stroke="#f5c451" stroke-width="2"/>` },
-      { name: '女祭司', num: 'II', kw: '沉靜・直覺', up: '答案藏在細節裡，靜觀其變比急著表態更有力。', rev: '別忽略內心的微妙警訊，誠實面對感受。', svg: `<circle cx="50" cy="46" r="19" fill="none" stroke="#f5c451" stroke-width="2"/><path d="M50,24 A22,22 0 0,0 50,68 A12,22 0 0,1 50,24 Z" fill="#00f0ff"/>` },
-      { name: '戰車', num: 'VII', kw: '突破・意志', up: '鎖定目標全力推進，意志力將帶你衝破阻力。', rev: '內外步調略有拉扯，先校準方向再加速。', svg: `<rect x="26" y="28" width="48" height="44" rx="4" fill="none" stroke="#f5c451" stroke-width="2"/><polygon points="50,18 68,54 32,54" fill="none" stroke="#00f0ff" stroke-width="2"/>` },
-      { name: '隱者', num: 'IX', kw: '自省・沉潛', up: '暫時抽離喧囂進行獨立思考，會看見清晰的燈塔。', rev: '別過度封閉自己，適度向外求助會有突破。', svg: `<polygon points="50,16 74,74 26,74" fill="none" stroke="#00f0ff" stroke-width="2"/><circle cx="50" cy="44" r="7" fill="#f5c451"/>` },
-      { name: '命運之輪', num: 'X', kw: '轉機・順勢', up: '關鍵轉折即將來臨，保持彈性並把握機會。', rev: '短期進展略緩，靜待局勢重新洗牌。', svg: `<circle cx="50" cy="48" r="24" fill="none" stroke="#f5c451" stroke-width="2"/><circle cx="50" cy="48" r="9" fill="none" stroke="#00f0ff" stroke-width="2"/>` },
-      { name: '星星', num: 'XVII', kw: '希望・靈感', up: '曙光已現，相信長遠願景，靈感與好運正聚集。', rev: '暫時感到疲憊，先好好休息為心靈充電。', svg: `<polygon points="50,14 58,38 82,38 62,52 70,76 50,62 30,76 38,52 18,38 42,38" fill="none" stroke="#00f0ff" stroke-width="1.8"/><circle cx="50" cy="48" r="6" fill="#f5c451"/>` },
-      { name: '太陽', num: 'XIX', kw: '明朗・成功', up: '局勢朝最清晰有利的方向發展，放心展現自己。', rev: '成果依然可期，只需再微調一點細節。', svg: `<circle cx="50" cy="48" r="14" fill="#f5c451"/><circle cx="50" cy="48" r="24" fill="none" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="4 4"/>` }
+      { num: '0', name: '愚者', kw: '啟程・自由', up: '保持初心勇敢踏出第一步，未知中藏著驚喜。', rev: '留意衝動行事，出發前仍需基本規劃。', svg: '<circle cx="50" cy="45" r="24" fill="none" stroke="#00f0ff" stroke-width="2"/><path d="M35 55 L50 22 L65 55 Z" fill="none" stroke="#f5c451" stroke-width="2"/>' },
+      { num: 'I', name: '魔術師', kw: '創造・顯化', up: '你已具備所需資源，專注行動即可化想法為現實。', rev: '能量分散或準備未足，宜先集中火力。', svg: '<path d="M30 45 C30 30, 50 30, 50 45 C50 60, 70 60, 70 45 C70 30, 50 30, 50 45 C50 60, 30 60, 30 45" fill="none" stroke="#f5c451" stroke-width="2.5"/><circle cx="50" cy="45" r="5" fill="#00f0ff"/>' },
+      { num: 'II', name: '女祭司', kw: '直覺・靜觀', up: '答案藏在內心靜默處，先觀察再決定。', rev: '過度壓抑或忽略警訊，需坦誠面對自己。', svg: '<circle cx="50" cy="45" r="20" fill="none" stroke="#00f0ff" stroke-width="2"/><path d="M50 25 A20 20 0 0 1 50 65 A12 20 0 0 0 50 25" fill="#f5c451"/>' },
+      { num: 'VI', name: '戀人', kw: '選擇・和諧', up: '順從真心做出選擇，合作與關係將迎來契合。', rev: '面臨兩難或價值觀分歧，需坦誠溝通。', svg: '<circle cx="38" cy="45" r="16" fill="none" stroke="#d93829" stroke-width="2"/><circle cx="62" cy="45" r="16" fill="none" stroke="#00f0ff" stroke-width="2"/>' },
+      { num: 'VII', name: '戰車', kw: '意志・勝利', up: '集中意志克服阻礙，果斷前進必有突破。', rev: '方向未定或操之過急，宜先穩住節奏。', svg: '<polygon points="50,18 76,64 24,64" fill="none" stroke="#f5c451" stroke-width="2.5"/><circle cx="50" cy="48" r="7" fill="#00f0ff"/>' },
+      { num: 'X', name: '命運之輪', kw: '轉機・順勢', up: '好運與轉折正在靠近，靈活應變必能搭上順風車。', rev: '短期節奏放緩，順勢調整而非硬碰硬。', svg: '<circle cx="50" cy="45" r="26" fill="none" stroke="#f5c451" stroke-width="2"/><line x1="24" y1="45" x2="76" y2="45" stroke="#00f0ff" stroke-width="1.5"/><line x1="50" y1="19" x2="50" y2="71" stroke="#00f0ff" stroke-width="1.5"/>' },
+      { num: 'XVII', name: '星星', kw: '希望・療癒', up: '走過迷霧後迎來曙光，保持信念與耐心。', rev: '暫時感到迷惘，記得先照顧好身心狀態。', svg: '<polygon points="50,16 58,36 78,36 62,48 68,68 50,56 32,68 38,48 22,36 42,36" fill="none" stroke="#00f0ff" stroke-width="2"/>' },
+      { num: 'XIX', name: '太陽', kw: '成功・明朗', up: '前景一片光明，自信展現自己將迎來豐收。', rev: '雖有小烏雲遮蔽，但核心能量依然正向。', svg: '<circle cx="50" cy="45" r="15" fill="#f5c451"/><circle cx="50" cy="45" r="25" fill="none" stroke="#f5c451" stroke-width="1.5" stroke-dasharray="4 4"/>' },
+      { num: 'XXI', name: '世界', kw: '圓滿・升級', up: '階段性目標即將完美達成，準備迎向更高層次。', rev: '只差最後一步收尾，切忌半途而廢。', svg: '<ellipse cx="50" cy="45" rx="28" ry="18" fill="none" stroke="#f5c451" stroke-width="2"/><ellipse cx="50" cy="45" rx="18" ry="28" fill="none" stroke="#00f0ff" stroke-width="1.5"/>' }
     ];
 
     const ICHING_HEXAGRAMS = [
-      { name: '乾為天', lines: [1,1,1,1,1,1], verdict: '元亨利貞｜大吉', desc: '剛健中正，能量充沛，適合主動開創並持之以恆。' },
-      { name: '坤為地', lines: [0,0,0,0,0,0], verdict: '厚德載物｜中吉', desc: '以柔克剛、順勢而為，穩健累積資源必有厚報。' },
-      { name: '地天泰', lines: [1,1,1,0,0,0], verdict: '小往大來｜上吉', desc: '天地交泰、萬事順暢，是合作推進與破冰的佳機。' },
-      { name: '水火既濟', lines: [1,0,1,0,1,0], verdict: '初吉終亂｜吉', desc: '局勢已漸趨圓滿，但仍須保持警覺以守住成果。' },
-      { name: '火水未濟', lines: [0,1,0,1,0,1], verdict: '小狐汔濟｜小吉', desc: '只差臨門一腳，細心校對最後細節就能順利過關。' },
-      { name: '雷風恆', lines: [0,1,1,1,0,0], verdict: '利有攸往｜吉', desc: '貴在恆心與穩定，維持既有節奏不輕易動搖即有收穫。' },
-      { name: '山火賁', lines: [1,0,1,0,0,1], verdict: '小利有攸往｜平', desc: '重視外在呈現與溝通包裝，但別忘了回歸實質本質。' },
-      { name: '天地否', lines: [0,0,0,1,1,1], verdict: '不利君子貞｜審慎', desc: '時運暫有阻滯，建議保守蓄力、靜待轉機到來。' }
+      { name: '乾為天', verdict: '元亨利貞・大吉', lines: [1,1,1,1,1,1], desc: '剛健中正、自強不息。此時氣勢如虹，利於積極開創與掌握主導權。' },
+      { name: '坤為地', verdict: '厚德載物・穩吉', lines: [0,0,0,0,0,0], desc: '柔順包容、累積實力。不宜強出頭，以靜制動、配合大勢最為有利。' },
+      { name: '地天泰', verdict: '小往大來・大吉', lines: [1,1,1,0,0,0], desc: '天地交融、萬事通達。溝通順暢且阻礙消散，是推進計畫的黃金期。' },
+      { name: '水火既濟', verdict: '初吉終亂・中吉', lines: [1,0,1,0,1,0], desc: '大事已成、秩序井然。但仍須居安思危，守成與細節維護尤為重要。' },
+      { name: '火水未濟', verdict: '謹慎待時・小吉', lines: [0,1,0,1,0,1], desc: '萬事尚在蘊釀與過渡中，切勿急躁，多一分準備便多一分勝算。' },
+      { name: '風火家人', verdict: '內外和諧・吉', lines: [1,0,1,0,1,1], desc: '回歸核心與身邊信任之人，先把內部秩序理順，外務自然水到渠成。' }
     ];
 
     // =========================================================
-    // 背景動態星軌 Canvas
+    // 背景深邃星空 Canvas + 大隕石撞擊「炸裂」與火花碎片特效
     // =========================================================
     function initCanvas() {
       const canvas = document.getElementById('bg-canvas');
       const ctx = canvas.getContext('2d');
       let w = 0, h = 0, angle = 0;
-      const pts = [];
-      const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
+      const stars = [];
+      const meteors = [];
+      const ripples = [];
+      const sparks = [];
+      let flashAlpha = 0;
+
+      const resize = () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      };
       resize();
       window.addEventListener('resize', resize);
-      for (let i = 0; i < 40; i++) {
-        pts.push({
-          x: Math.random() * w, y: Math.random() * h,
-          r: Math.random() * 1.8 + 0.5,
-          vx: (Math.random() - 0.5) * 0.24, vy: (Math.random() - 0.5) * 0.24,
-          c: i % 3 === 0 ? '245,196,81' : (i % 3 === 1 ? '0,240,255' : '217,56,41')
+
+      for (let i = 0; i < 120; i++) {
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2 + 0.3,
+          alpha: Math.random() * 0.8 + 0.2,
+          twinkle: Math.random() * 0.02 + 0.005,
+          c: i % 5 === 0 ? '245,196,81' : (i % 4 === 0 ? '0,240,255' : '255,255,255')
         });
       }
+
+      function spawnMeteor(forceBig = false) {
+        const isBig = forceBig || Math.random() < 0.5;
+        const startX = Math.random() * w * 0.85;
+        const startY = -80;
+        const speed = isBig ? (13 + Math.random() * 5) : (9 + Math.random() * 5);
+        meteors.push({
+          x: startX,
+          y: startY,
+          vx: speed * 0.72,
+          vy: speed,
+          size: isBig ? 13 : 4.5,
+          tail: isBig ? 24 : 14,
+          isBig,
+          targetY: h * (0.38 + Math.random() * 0.45),
+          color: isBig ? '#ff5722' : (Math.random() > 0.4 ? '#00f0ff' : '#f5c451')
+        });
+      }
+
+      function triggerExplosion(x, y, color, isBig) {
+        // 雙重衝擊波
+        ripples.push({ x, y, r: isBig ? 14 : 6, maxR: isBig ? 260 : 90, alpha: 1, color, lw: isBig ? 6 : 2.5 });
+        if (isBig) {
+          flashAlpha = 0.52;
+          ripples.push({ x, y, r: 4, maxR: 380, alpha: 0.85, color: '#f5c451', lw: 4 });
+          // 觸發螢幕微震動
+          document.body.classList.remove('shake-now');
+          void document.body.offsetWidth;
+          document.body.classList.add('shake-now');
+        }
+        // 炸裂火花碎片
+        const count = isBig ? 75 : 18;
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = (isBig ? 3.5 : 1.5) + Math.random() * (isBig ? 14 : 4.5);
+          sparks.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - (isBig ? 2.5 : 0.5),
+            r: (isBig ? 4.2 : 2) + Math.random() * 3,
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.018,
+            color: i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? '#f5c451' : color)
+          });
+        }
+      }
+
+      // 進場後 0.9 秒先來一顆超大隕石炸裂展示
+      setTimeout(() => spawnMeteor(true), 900);
+      setInterval(() => {
+        if (Math.random() < 0.88) spawnMeteor();
+      }, 2200);
+
       function loop() {
         ctx.clearRect(0, 0, w, h);
-        angle += 0.00055;
+        // 微光星雲漸層
+        const neb = ctx.createRadialGradient(w * 0.25, h * 0.2, 10, w * 0.25, h * 0.2, Math.max(w, h) * 0.5);
+        neb.addColorStop(0, 'rgba(0, 240, 255, 0.055)');
+        neb.addColorStop(0.5, 'rgba(217, 56, 41, 0.035)');
+        neb.addColorStop(1, 'transparent');
+        ctx.fillStyle = neb;
+        ctx.fillRect(0, 0, w, h);
+
+        // 大隕石撞擊時的瞬間微閃光
+        if (flashAlpha > 0.01) {
+          ctx.fillStyle = `rgba(255, 220, 160, ${flashAlpha.toFixed(3)})`;
+          ctx.fillRect(0, 0, w, h);
+          flashAlpha *= 0.88;
+        }
+
+        angle += 0.0005;
         ctx.save();
         ctx.translate(w / 2, h / 2);
         ctx.rotate(angle);
@@ -673,15 +806,78 @@
           ctx.stroke();
         });
         ctx.restore();
-        for (const p of pts) {
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
-          if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+
+        // 閃爍星塵
+        for (const s of stars) {
+          s.alpha += s.twinkle;
+          if (s.alpha > 1 || s.alpha < 0.15) s.twinkle *= -1;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${p.c},0.55)`;
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${s.c},${s.alpha.toFixed(2)})`;
           ctx.fill();
         }
+
+        // 隕石尾焰與撞擊炸裂
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * m.tail, m.y - m.vy * m.tail);
+          grad.addColorStop(0, m.isBig ? '#fff3d6' : m.color);
+          grad.addColorStop(0.3, m.color);
+          grad.addColorStop(1, 'transparent');
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(m.x - m.vx * m.tail, m.y - m.vy * m.tail);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = m.isBig ? 16 : 4;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.size, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+
+          m.x += m.vx;
+          m.y += m.vy;
+
+          if (m.y >= m.targetY) {
+            triggerExplosion(m.x, m.y, m.color, m.isBig);
+            meteors.splice(i, 1);
+          }
+        }
+
+        // 衝擊波
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.strokeStyle = rp.color;
+          ctx.globalAlpha = Math.max(0, rp.alpha);
+          ctx.lineWidth = rp.lw;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+          rp.r += rp.maxR > 100 ? 4.2 : 2.2;
+          rp.alpha -= 0.024;
+          if (rp.alpha <= 0 || rp.r >= rp.maxR) ripples.splice(i, 1);
+        }
+
+        // 炸裂火花碎片
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fillStyle = sp.color;
+          ctx.globalAlpha = Math.max(0, sp.alpha);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vy += 0.12; // 微弱重力
+          sp.vx *= 0.97;
+          sp.alpha -= sp.decay;
+          if (sp.alpha <= 0) sparks.splice(i, 1);
+        }
+
         requestAnimationFrame(loop);
       }
       requestAnimationFrame(loop);
@@ -693,6 +889,25 @@
     document.addEventListener('DOMContentLoaded', () => {
       initCanvas();
 
+      // 明顯的 Java 編譯全息浮層動畫控制（取代原本低調的底部列）
+      const jvmOverlay = document.getElementById('jvm-overlay');
+      const jvmOvLog = document.getElementById('jvm-ov-log');
+      const jvmOvBadge = document.getElementById('jvm-ov-badge');
+      const jvmOvBar = document.getElementById('jvm-ov-bar');
+      let jvmTimer = null;
+
+      const pushJvmLog = (msg, status, pct) => {
+        if (!jvmOverlay) return;
+        jvmOvBadge.textContent = status;
+        jvmOvLog.textContent = `> javac FateOracle.java\n> ${msg}`;
+        jvmOvBar.style.width = `${pct}%`;
+        jvmOverlay.classList.add('active');
+        clearTimeout(jvmTimer);
+        jvmTimer = setTimeout(() => {
+          jvmOverlay.classList.remove('active');
+        }, 1900);
+      };
+
       const state = {
         category: '事業學業',
         question: '',
@@ -701,6 +916,7 @@
         tarot: [],
         iching: null,
         jiaobei: [],
+        jvm: { code: 'BUILD SUCCESS', label: '編譯成功・大吉', desc: '背景執行緒零錯誤，宇宙訊號同步完成。' },
         reportText: ''
       };
 
@@ -730,6 +946,7 @@
       document.getElementById('start-btn').addEventListener('click', () => {
         const q = document.getElementById('question-input').value.trim();
         state.question = q || `關於我的「${state.category}」，接下來有什麼指引？`;
+        pushJvmLog(`$ javac Fate.java && java FateThread --cat="${state.category}"`, 'INIT', 20);
         showStage('stage-1');
       });
 
@@ -739,7 +956,7 @@
       HOURS.forEach((h) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'chip py-2 rounded-lg text-xs cursor-pointer';
+        btn.className = 'chip py-3.5 px-5 rounded-xl text-base md:text-lg font-semibold cursor-pointer';
         btn.textContent = h;
         btn.addEventListener('click', () => {
           hourGrid.querySelectorAll('.chip').forEach(b => b.classList.remove('selected'));
@@ -761,6 +978,7 @@
         document.getElementById('zw-desc').textContent = star.desc;
         document.getElementById('ziwei-result').classList.remove('hidden');
         document.getElementById('to-stage-2').classList.remove('hidden');
+        pushJvmLog(`[JVM] Ziwei.load("${hour}", "${star.name}") -> OK`, 'RUNNING', 38);
       }
 
       document.getElementById('ziwei-roll-btn').addEventListener('click', () => runZiwei(selectedHour));
@@ -772,7 +990,7 @@
       ZODIACS.forEach((z) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'chip py-2 rounded-lg text-xs sm:text-sm cursor-pointer';
+        btn.className = 'chip py-3.5 px-5 rounded-xl text-base md:text-lg font-semibold cursor-pointer';
         btn.textContent = z.name;
         btn.addEventListener('click', () => {
           zodiacGrid.querySelectorAll('.chip').forEach(b => b.classList.remove('selected'));
@@ -793,6 +1011,7 @@
         document.getElementById('zd-desc').textContent = tr.desc;
         document.getElementById('zodiac-result').classList.remove('hidden');
         document.getElementById('to-stage-3').classList.remove('hidden');
+        pushJvmLog(`[JVM] Zodiac.sync("${z.name}", "${tr.aspect}") -> OK`, 'RUNNING', 55);
       }
 
       document.getElementById('zodiac-roll-btn').addEventListener('click', () => runZodiac(selectedZodiac));
@@ -821,15 +1040,15 @@
         state.tarot[idx] = { card, isRev };
         const front = document.getElementById(`t-front-${idx}`);
         front.innerHTML = `
-          <div class="w-full flex justify-between text-[10px] font-mono-tech">
-            <span class="text-[#f5c451]">${card.num}</span>
-            <span class="${isRev ? 'text-[#d93829]' : 'text-[#00f0ff]'}">${isRev ? '逆位' : '正位'}</span>
+          <div class="w-full flex justify-between text-xs font-mono-tech">
+            <span class="text-[#f5c451] font-bold">${card.num}</span>
+            <span class="${isRev ? 'text-[#d93829]' : 'text-[#00f0ff]'} font-bold">${isRev ? '逆位' : '正位'}</span>
           </div>
-          <svg viewBox="0 0 100 90" class="w-20 h-20 ${isRev ? 'reversed-svg' : ''}">${card.svg}</svg>
+          <svg viewBox="0 0 100 90" class="w-28 h-28 ${isRev ? 'reversed-svg' : ''}">${card.svg}</svg>
           <div>
-            <p class="text-base font-black text-[#f5c451]">${card.name}</p>
-            <p class="text-[10px] text-[#00f0ff]/80 mb-1">${card.kw}</p>
-            <p class="text-[10px] leading-snug text-[#f4f1e8]/80">${isRev ? card.rev : card.up}</p>
+            <p class="text-xl font-black text-[#f5c451]">${card.name}</p>
+            <p class="text-xs text-[#00f0ff]/85 mb-1.5">${card.kw}</p>
+            <p class="text-xs leading-snug text-[#f4f1e8]/85">${isRev ? card.rev : card.up}</p>
           </div>
         `;
         inner.classList.add('flipped');
@@ -837,6 +1056,7 @@
         if (flippedCount === 3) {
           document.getElementById('flip-all-btn').disabled = true;
           document.getElementById('to-stage-4').classList.remove('hidden');
+          pushJvmLog(`[JVM] TarotDeck.resolve(3 cards) -> GC 清理雜訊完成`, 'RUNNING', 72);
         }
       }
 
@@ -860,11 +1080,11 @@
         hex.lines.forEach((isYang, idx) => {
           setTimeout(() => {
             const row = document.createElement('div');
-            row.className = 'yao-line w-full flex justify-between items-center h-3.5';
+            row.className = 'yao-line w-full flex justify-between items-center h-4';
             if (isYang) {
-              row.innerHTML = `<div class="w-full h-3 rounded-sm bg-[#f5c451] shadow-[0_0_8px_rgba(245,196,81,0.5)]"></div>`;
+              row.innerHTML = `<div class="w-full h-3.5 rounded-sm bg-[#f5c451] shadow-[0_0_12px_rgba(245,196,81,0.55)]"></div>`;
             } else {
-              row.innerHTML = `<div class="w-[44%] h-3 rounded-sm bg-[#00f0ff] shadow-[0_0_8px_rgba(0,240,255,0.45)]"></div><div class="w-[44%] h-3 rounded-sm bg-[#00f0ff] shadow-[0_0_8px_rgba(0,240,255,0.45)]"></div>`;
+              row.innerHTML = `<div class="w-[44%] h-3.5 rounded-sm bg-[#00f0ff] shadow-[0_0_12px_rgba(0,240,255,0.5)]"></div><div class="w-[44%] h-3.5 rounded-sm bg-[#00f0ff] shadow-[0_0_12px_rgba(0,240,255,0.5)]"></div>`;
             }
             container.appendChild(row);
           }, idx * 140);
@@ -877,6 +1097,7 @@
           document.getElementById('iching-result').classList.remove('hidden');
           document.getElementById('to-stage-5').classList.remove('hidden');
           btn.textContent = '已完成起卦';
+          pushJvmLog(`[JVM] IChing.compile("${hex.name}") -> 卦象已封裝`, 'RUNNING', 88);
         }, 900);
       });
       document.getElementById('to-stage-5').addEventListener('click', () => showStage('stage-5'));
@@ -897,11 +1118,11 @@
           const item = state.jiaobei[i];
           const div = document.createElement('div');
           if (item) {
-            const c = item.type === '聖筊' ? 'text-[#00f0ff] border-[#00f0ff]/50' : (item.type === '笑筊' ? 'text-[#f5c451] border-[#f5c451]/50' : 'text-[#d93829] border-[#d93829]/50');
-            div.className = `rounded-lg border ${c} bg-black/40 p-2.5 font-bold`;
+            const c = item.type === '聖筊' ? 'text-[#00f0ff] border-[#00f0ff]/60' : (item.type === '笑筊' ? 'text-[#f5c451] border-[#f5c451]/60' : 'text-[#d93829] border-[#d93829]/60');
+            div.className = `rounded-xl border-2 ${c} bg-black/45 p-3.5 font-bold`;
             div.textContent = `第 ${i + 1} 筊：${item.type}`;
           } else {
-            div.className = 'rounded-lg border border-dashed border-white/15 bg-black/25 p-2.5 text-[#f4f1e8]/35';
+            div.className = 'rounded-xl border border-dashed border-white/20 bg-black/30 p-3.5 text-[#f4f1e8]/40';
             div.textContent = `第 ${i + 1} 筊`;
           }
           box.appendChild(div);
@@ -913,24 +1134,33 @@
         isTossing = true;
         const btn = document.getElementById('toss-jb-btn');
         btn.disabled = true;
-        const l = document.getElementById('jb-left');
-        const r = document.getElementById('jb-right');
-        l.classList.remove('tossing-left'); r.classList.remove('tossing-right');
-        void l.offsetWidth;
-        l.classList.add('tossing-left'); r.classList.add('tossing-right');
+        btn.textContent = '擲筊中...';
+
+        const leftEl = document.getElementById('jb-left');
+        const rightEl = document.getElementById('jb-right');
+        leftEl.classList.remove('tossing-left');
+        rightEl.classList.remove('tossing-right');
+        void leftEl.offsetWidth;
+        leftEl.classList.add('tossing-left');
+        rightEl.classList.add('tossing-right');
+
+        const leftFlat = Math.random() < 0.5;
+        const rightFlat = Math.random() < 0.5;
+        let type = '聖筊', color = '#00f0ff', desc = '一平一凸，天意允諾，所求之事大有可為！';
+        if (leftFlat && rightFlat) {
+          type = '笑筊'; color = '#f5c451'; desc = '兩面皆平，神明一笑，代表時機未明或問題可再更具體。';
+        } else if (!leftFlat && !rightFlat) {
+          type = '陰筊'; color = '#d93829'; desc = '兩面皆凸，暫緩行動，建議重新審視條件與方向。';
+        }
 
         setTimeout(() => {
-          const lf = Math.random() < 0.5;
-          const rf = Math.random() < 0.5;
-          updateJB('left', lf); updateJB('right', rf);
-          let type = '', desc = '', color = '';
-          if (lf !== rf) { type = '聖筊'; desc = '一正一反｜天地允諾，指引明確可行。'; color = '#00f0ff'; }
-          else if (lf && rf) { type = '笑筊'; desc = '兩面皆平｜笑而不語，時機未至或尚有猶疑。'; color = '#f5c451'; }
-          else { type = '陰筊'; desc = '兩面皆凸｜天地警示，建議暫緩三思。'; color = '#d93829'; }
-          state.jiaobei.push({ type, desc });
-          document.getElementById('jb-feedback').innerHTML = `<p class="text-xl font-black tracking-widest" style="color:${color}">${type}</p><p class="text-xs text-[#f4f1e8]/80 mt-1">${desc}</p>`;
+          updateJB('left', leftFlat);
+          updateJB('right', rightFlat);
+          state.jiaobei.push({ type, color, desc });
+          document.getElementById('jb-feedback').innerHTML = `<p class="text-2xl font-black tracking-widest" style="color:${color}">${type}</p><p class="text-sm text-[#f4f1e8]/85 mt-1">${desc}</p>`;
           renderJBHistory();
           document.getElementById('to-final').classList.remove('hidden');
+          pushJvmLog(`[JVM] Jiaobei.commit("${type}") -> BUILD SUCCESS`, 'SUCCESS', 100);
           if (state.jiaobei.length >= 3) {
             btn.textContent = '已完成 3 次擲筊';
           } else {
@@ -946,59 +1176,77 @@
         showStage('stage-final');
       });
 
-      // Final Stage：全方位天機總報告
+      // Final Stage：日式標籤 × 成績單風格 天機總報告
       function buildFinalReport() {
         const serial = 'CYB-' + Math.floor(1000 + Math.random() * 9000);
         const holy = state.jiaobei.filter(j => j.type === '聖筊').length;
         const upright = state.tarot.filter(t => !t.isRev).length;
-        const score = Math.min(98, Math.max(52, 54 + holy * 12 + upright * 8));
+        const score = Math.min(99, Math.max(62, 56 + holy * 10 + upright * 8));
+
+        const getGrade = (s) => s >= 90 ? { g: 'S', c: 'bg-[#d93829] text-white' } : (s >= 80 ? { g: 'A', c: 'bg-amber-600 text-white' } : (s >= 70 ? { g: 'B', c: 'bg-emerald-700 text-white' } : { g: 'C', c: 'bg-slate-600 text-white' }));
 
         let s1 = '中吉', s2 = '順行';
-        if (score >= 86) { s1 = '上上'; s2 = '大吉'; }
-        else if (score < 68) { s1 = '平局'; s2 = '審慎'; }
+        if (score >= 85) { s1 = '上上'; s2 = '大吉'; }
+        else if (score < 70) { s1 = '平局'; s2 = '審慎'; }
 
-        document.getElementById('rep-serial').textContent = `ALL-IN-ONE REPORT // #${serial}`;
-        document.getElementById('rep-question').textContent = `【${state.category}】${state.question}`;
+        document.getElementById('rep-serial').textContent = `NO. ${serial}`;
+        document.getElementById('rep-question').textContent = `問事主題：【${state.category}】${state.question}`;
         document.getElementById('rep-seal-1').textContent = s1;
         document.getElementById('rep-seal-2').textContent = s2;
-        document.getElementById('rep-score-val').textContent = `${score}%`;
-        setTimeout(() => { document.getElementById('rep-score-bar').style.width = `${score}%`; }, 150);
+        document.getElementById('rep-score-val').textContent = `${score}`;
+
+        // 日式標籤雲
+        const tags = [
+          `#${state.ziwei.name}`,
+          `#${state.zodiac.name}`,
+          `#${state.iching.name}`,
+          `#聖筊${holy}次`,
+          `#JVM_SUCCESS`
+        ];
+        const tagBox = document.getElementById('rep-tags');
+        tagBox.innerHTML = tags.map(t => `<span class="px-3 py-1 rounded-full text-xs font-bold border border-[#1a1816]/25 bg-white text-[#1a1816] shadow-sm">${t}</span>`).join('');
 
         const jbSummary = state.jiaobei.map((j, i) => `第${i + 1}筊:${j.type}`).join('、');
-        document.getElementById('rep-east').innerHTML = `
-          <p><strong class="text-[#f5c451]">紫微斗數：</strong>${state.ziwei.hour}・${state.ziwei.palace}【${state.ziwei.name}】— ${state.ziwei.desc}</p>
-          <p><strong class="text-[#f5c451]">易經八卦：</strong>【${state.iching.name}】${state.iching.verdict}</p>
-          <p><strong class="text-[#f5c451]">擲筊請示：</strong>${jbSummary}</p>
-        `;
+        const tarotSummary = state.tarot.map((t, i) => `${['現況','阻礙','建議'][i]}：${t.card.name}(${t.isRev ? '逆' : '正'})`).join(' ｜ ');
 
-        const tText = state.tarot.map((t, i) => {
-          const lb = ['現況','阻礙','建議'][i];
-          return `<p><strong class="text-[#00f0ff]">塔羅${lb}：</strong>${t.card.name}（${t.isRev ? '逆位' : '正位'}）— ${t.isRev ? t.card.rev : t.card.up}</p>`;
-        }).join('');
-        document.getElementById('rep-west').innerHTML = `
-          <p><strong class="text-[#00f0ff]">星座星象：</strong>${state.zodiac.name}（${state.zodiac.aspect}）— ${state.zodiac.desc}</p>
-          ${tText}
-        `;
+        const rows = [
+          { subj: '紫微斗數', s: Math.min(98, 74 + Math.floor(Math.random() * 20)), text: `${state.ziwei.hour}・${state.ziwei.palace}【${state.ziwei.name}】— 祖師爺看了都點頭：這顆星在告訴你，別再滑手機內耗了，該衝就衝！` },
+          { subj: '星座星象', s: Math.min(98, 72 + Math.floor(Math.random() * 22)), text: `${state.zodiac.name}（${state.zodiac.aspect}）— 宇宙 Wi-Fi 訊號滿格，雖然偶爾會遇到水逆級的雷隊友，但你撐得過去。` },
+          { subj: '塔羅牌陣', s: Math.min(98, 60 + upright * 12), text: `${tarotSummary} — 建議像「${state.tarot[2].card.name}」一樣保持優雅，就算心裡已經在翻白眼。` },
+          { subj: '易經八卦', s: Math.min(98, 75 + Math.floor(Math.random() * 19)), text: `【${state.iching.name}】${state.iching.verdict} — 卦象翻譯成白話文就是：「穩住，我們能贏，但別亂立 Flag。」` },
+          { subj: '廟宇擲筊', s: Math.min(98, 60 + holy * 13), text: `${jbSummary}（共獲 ${holy} 次聖筊確認，神明表示已讀且${holy > 0 ? '非常同意' : '建議你先睡一覺再問'}）` },
+          { subj: 'JVM 背景運算', s: 95, text: `${state.jvm.code} — 奇蹟般的沒有 NullPointerException，今天簡直是工程師的奇蹟日！` }
+        ];
 
-        document.getElementById('rep-good').textContent = '依循直覺與數據並行、先釐清核心目標、與信任的夥伴交流。';
-        document.getElementById('rep-bad').textContent = '倉促做重大承諾、忽略內心警訊、陷入無謂的比較與內耗。';
+        const tbody = document.getElementById('rep-table-body');
+        tbody.innerHTML = '';
+        rows.forEach(r => {
+          const gr = getGrade(r.s);
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-[#f5c451]/10 transition';
+          tr.innerHTML = `
+            <td class="py-3.5 px-4 font-bold whitespace-nowrap">${r.subj}</td>
+            <td class="py-3.5 px-3 text-center"><span class="inline-block w-7 h-7 leading-7 rounded font-black text-xs ${gr.c}">${gr.g}</span></td>
+            <td class="py-3.5 px-3 text-center font-mono-tech font-bold">${r.s}</td>
+            <td class="py-3.5 px-4 text-[#333] leading-relaxed">${r.text}</td>
+          `;
+          tbody.appendChild(tr);
+        });
 
-        const verdict = `綜合東方「${state.ziwei.name}」與「${state.iching.name}」，加上西方「${state.zodiac.name}・${state.zodiac.aspect}」及三張塔羅指引，你所詢問之事正處於轉折與校準期。本次擲筊共得 ${holy} 次聖筊，建議你以「${state.tarot[2].card.name}」的態度穩步推進，順勢而為自會迎來最合適的答案。`;
+        document.getElementById('rep-good').textContent = '喝杯全糖珍奶壓壓驚、直接跟老闆/對象直球對決、早睡不要再熬夜改 bug。';
+        document.getElementById('rep-bad').textContent = '在深夜做重大人生決定、週五下午五點部署上線、跟沒睡飽的自己吵架。';
+
+        const verdict = `綜合東方「${state.ziwei.name}」跟「${state.iching.name}」、西方「${state.zodiac.name}・${state.zodiac.aspect}」還有三張塔羅牌的聯合會診：老實說，你這題的運氣其實比你以為的好！神明給了你 ${holy} 次聖筊，代表「行啦別想太多」，帶著「${state.tarot[2].card.name}」的自信去闖，大不了就重來一次（反正 Java 都有 try-catch 了）。`;
         document.getElementById('rep-summary').textContent = verdict;
 
         state.reportText = [
-          `【中西合併全方位問天機｜總報告 #${serial}】`,
-          `領域：${state.category}`,
-          `問題：${state.question}`,
-          `印鑑：${s1}・${s2}（綜合契合度 ${score}%）`,
+          `【中西合併全方位問天成績表｜NO. ${serial}】`,
+          `問事：【${state.category}】${state.question}`,
+          `綜合得分：${score} 分（${s1}・${s2}）`,
           `---`,
-          `紫微斗數：${state.ziwei.hour} ${state.ziwei.palace}【${state.ziwei.name}】`,
-          `星座星象：${state.zodiac.name}（${state.zodiac.aspect}）`,
-          `塔羅牌陣：${state.tarot.map((t,i)=>`${['現況','阻礙','建議'][i]}=${t.card.name}(${t.isRev?'逆':'正'})`).join(' / ')}`,
-          `易經八卦：${state.iching.name}（${state.iching.verdict}）`,
-          `擲筊請示：${jbSummary}`,
+          ...rows.map(r => `${r.subj} (${r.s}分 / ${getGrade(r.s).g})：${r.text}`),
           `---`,
-          `天機總結：${verdict}`
+          `綜合導師評語：${verdict}`
         ].join('\n');
       }
 
@@ -1011,7 +1259,7 @@
         ta.select();
         try {
           document.execCommand('copy');
-          showToast('已複製完整天機報告！');
+          showToast('已複製完整天機成績單！');
         } catch (e) {
           showToast('複製失敗，請手動選取文字。');
         }
@@ -1031,10 +1279,11 @@
         document.getElementById('to-final').classList.add('hidden');
         document.getElementById('cast-iching-btn').disabled = false;
         document.getElementById('cast-iching-btn').textContent = '拋擲銅錢起卦';
-        document.getElementById('hexagram-lines').innerHTML = `<p class="text-xs text-center text-[#f4f1e8]/45 tracking-widest">尚未起卦，請點擊下方按鈕</p>`;
+        document.getElementById('hexagram-lines').innerHTML = `<p class="text-sm text-center text-[#f4f1e8]/45 tracking-widest">尚未起卦，請點擊下方按鈕</p>`;
         document.getElementById('toss-jb-btn').disabled = false;
         document.getElementById('toss-jb-btn').textContent = '擲出筊杯';
-        document.getElementById('jb-feedback').innerHTML = `<p class="text-xs sm:text-sm text-[#f4f1e8]/55 tracking-widest">點擊下方按鈕擲筊</p>`;
+        document.getElementById('jb-feedback').innerHTML = `<p class="text-sm md:text-base text-[#f4f1e8]/60 tracking-widest">點擊下方按鈕擲筊</p>`;
+        pushJvmLog('$ jvm.daemon --ready // 等待接收問天指令...', 'STANDBY', 8);
         renderJBHistory();
         showStage('stage-0');
       });
